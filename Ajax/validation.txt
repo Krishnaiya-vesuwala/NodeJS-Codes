@@ -1,0 +1,4 @@
+validation library
+express-validtor
+specifying the validation criteria
+execute the crieteria and get validation result

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="data"></div>
+    <button onclick="">Click</button>
+    <script>
+        // const data = fetch('/data')
+        //     .then((response) => response.text())
+        //     .then((response) => {
+        //         document.getElementById('data').innerHTML = response
+        //     }).catch((error) => {
+        //         console.log(error);
+        //     })
+        $(document).ready(()=>{
+            $("#btn").click(()=>{
+                $.ajax({
+                    method:"POST",
+                    url:"http://localhost:3000/data",
+                    data:{
+                        fname:$("#fname").val(),
+                        lname:$("lname").val()
+                    },
+                    success:(res)=>{
+                        consol.log(res);
+                        $('#result').html(res)
+                    }
+                })
+            })
+        })
+    </script>
+</body>
+</html>

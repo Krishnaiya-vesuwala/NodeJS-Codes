@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $('#btn').click(()=>{
+                var email = $('input[name="email"]').val();
+                var password = $('input[name="password"]').val();
+                $.ajax({
+                    type:"POST",
+                    url:"/contact",
+                    data: {email: email, password: password},
+                    success: (data) => {
+                        if(data.errors && data.errors.length > 0) {
+                            $('#resultDiv').html('');
+                            $('#errDiv').html('');
+                            data.errors.forEach((err) => {
+                                $('#errDiv').append(`<p>${err.msg}</p>`);
+                            });
+                        } else {
+                            $('#resultDiv').html('<h3>Submitted Successfully</h3>');
+                            $('#errDiv').html('');
+                        }
+                    }
+                })
+            })
+        })
+    </script>
+</head>
+<body>
+    <h1>Error Handling With JAM Stack</h1>
+    <div id="errDiv" style="color: red;"></div>
+    <form>
+        <!-- <input type="text" name="name" placeholder="Name"> -->
+        <input type="email" name="email" placeholder="Email">
+        <input type="password" name="password" placeholder="Password">
+        <input type="button" value="Submit" id="btn">
+    </form>
+    <div id="resultDiv" style="color: green;"></div>
+</body>
+</html>
